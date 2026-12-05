@@ -1,0 +1,8 @@
+rules:
+  - id: sql-string-concat
+    pattern-either:
+      - pattern: $DB.query("..." + $INPUT)
+      - pattern: $DB.query(`...${$INPUT}...`)
+    message: "SQL query built from user input - possible SQL injection. Use parameterized queries."
+    languages: [javascript]
+    severity: ERROR
